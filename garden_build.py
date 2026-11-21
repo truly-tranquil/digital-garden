@@ -174,7 +174,6 @@ def build_garden(dist_dir=None):
                     "text": n.get("_body", ""),
                     "listed": is_listed(n),
                     "random": n.get("random", True),
-                    "icon": n.get("icon"),
                 }
             )
         write(

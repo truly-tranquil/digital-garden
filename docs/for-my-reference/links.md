@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: false
-icon: code
 aliases: []
 draft: false
 ---
@@ -45,73 +44,13 @@ wikilinks, like in obsidian:
 - [[text#headings]]
 - [[text#headings|diction is done with the tip of the tongue on the teeth]]
 
-external links get a small icon in front of them automatically (the arrow), and you can pick a different one per link with `data-icon` &mdash; see [external link icons](#external-link-icons).
-
-## external link icons
-
-every external link gets a small icon in front of it, drawn from an inline svg sprite in the page &mdash; no other site is contacted. the default is the arrow. to pick a different one for a specific link, add `data-icon` with the icon's name:
-
-```markdown
-[a video about diction](https://www.youtube.com/watch?v=diction){ data-icon="video" }
-```
-
-or write the anchor by hand:
+external links are rendered as plain links. to put a glyph beside one, use an inline image from the [[icons]] gallery:
 
 ```html
-<a href="https://www.youtube.com/watch?v=diction" data-icon="video">a video about diction</a>
+<a href="https://www.youtube.com/watch?v=diction"><img class="icon" src="/assets/icons/media/music.svg" alt="">a video about diction</a>
 ```
 
-a selection of icons, each linking to wikipedia's diction article (the full name list lives on the [[icons]] page):
-
-- [default arrow](https://en.wikipedia.org/wiki/Diction){ data-icon="external" }
-- [article](https://en.wikipedia.org/wiki/Diction){ data-icon="article" }
-- [paper](https://en.wikipedia.org/wiki/Diction){ data-icon="paper" }
-- [code](https://en.wikipedia.org/wiki/Diction){ data-icon="code" }
-- [video](https://en.wikipedia.org/wiki/Diction){ data-icon="video" }
-- [audio](https://en.wikipedia.org/wiki/Diction){ data-icon="audio" }
-- [book](https://en.wikipedia.org/wiki/Diction){ data-icon="book" }
-- [chat](https://en.wikipedia.org/wiki/Diction){ data-icon="chat" }
-- [tool](https://en.wikipedia.org/wiki/Diction){ data-icon="tool" }
-- [map](https://en.wikipedia.org/wiki/Diction){ data-icon="map" }
-- [mail](https://en.wikipedia.org/wiki/Diction){ data-icon="mail" }
-- [feed](https://en.wikipedia.org/wiki/Diction){ data-icon="feed" }
-- [profile](https://en.wikipedia.org/wiki/Diction){ data-icon="profile" }
-- [photo](https://en.wikipedia.org/wiki/Diction){ data-icon="photo" }
-- [download](https://en.wikipedia.org/wiki/Diction){ data-icon="download" }
-
-| `data-icon` | pick it for |
-| :--- | :--- |
-| `external` | the default: a link that leaves the site |
-| `article` | essays, blog posts, news stories |
-| `paper` | papers, journals, PDFs |
-| `code` | source code, documentation, repositories |
-| `video` | videos and talks |
-| `audio` | podcasts and music |
-| `book` | books and other reading |
-| `chat` | forums and chat threads |
-| `tool` | tools, apps and services |
-| `map` | maps and places |
-| `mail` | email addresses |
-| `feed` | RSS feeds |
-| `profile` | personal pages and profiles |
-| `photo` | photo galleries and images |
-| `download` | files meant to be saved |
-
-an unknown name falls back to the arrow. the icons are `aria-hidden`, so screen readers hear the link text as before. the `data-icon` table above lists the original fifteen; [[icons]] lists every name in the sprite.
-
-## note icons
-
-the same names double as the value of the `icon` front matter key. set it to mark a note — `icon: code` — and the glyph is injected automatically wherever the note is referenced from another page: inline links (wikilinks and `.md` links), the outgoing links chips, the backlinks list at the bottom of the page, related notes, the generated stage and by-tag lists, the search dropdown, the note of the day and the recently tended widget. the note's own page does not show it. an unknown name warns at build time (an error for the validator) and the note renders iconless; a name that passes validation renders everywhere listed here. [[icons]] lists every name.
-
-## inline icons in raw html
-
-the same sprite can be used in raw html anywhere a `markdown` block is allowed: an svg with `class="icon"` and a `<use>` pointing at the sprite id for any of the names on the [[icons]] page.
-
-```html
-<svg class="icon"><use href="#i-book"></use></svg>
-```
-
-diction is done with the <svg class="icon"><use href="#i-book"></use></svg> tip of the tongue on the <svg class="icon"><use href="#i-map"></use></svg> teeth.
+diction is done with the <img class="icon" src="/assets/icons/nature/leaf.svg" alt=""> tip of the tongue on the <img class="icon" src="/assets/icons/nature/mountain.svg" alt=""> teeth.
 
 ## outgoing links and backlinks
 

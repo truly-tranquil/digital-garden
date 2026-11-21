@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: false
-icon: code
 aliases: []
 draft: false
 ---
@@ -222,12 +221,12 @@ diction is done with the tip of the tongue on the teeth
 
 ### cards with icons
 
-put an icon at the start of a card with `card-icon`. the icon is an inline svg from the sprite, written as `<svg class="icon"><use href="#i-name"></use></svg>`; the names are listed on the [[icons]] page. the icon sits to the left of the content, tinted with the page accent.
+put an icon at the start of a card with `card-icon`. the icon is an image from the [[icons]] gallery, written as `<img class="icon" src="/assets/icons/nature/leaf.svg" alt="">`; it sits to the left of the content, tinted with the page accent.
 
 ```html
 <div class="card card-icon" markdown>
 
-<svg class="icon"><use href="#i-book"></use></svg>
+<img class="icon" src="/assets/icons/nature/leaf.svg" alt="">
 
 **the title**
 
@@ -238,7 +237,7 @@ the body of the card
 
 <div class="card card-icon" markdown>
 
-<svg class="icon"><use href="#i-book"></use></svg>
+<img class="icon" src="/assets/icons/nature/leaf.svg" alt="">
 
 **diction is done with the tip of the tongue on the teeth**
 

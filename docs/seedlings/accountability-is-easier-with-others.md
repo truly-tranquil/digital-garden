@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: true
-icon: profile
 aliases: []
 draft: false
 ---

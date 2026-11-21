@@ -9,7 +9,6 @@ from urllib.parse import quote, urljoin
 from xml.etree import ElementTree
 
 from garden.garden_state import notes, warn
-from garden.links import note_icon_svg
 from garden.notes import is_listed, is_public
 from garden.parsing import escape_brackets, quote_path
 
@@ -43,7 +42,7 @@ def tag_index(src):
         out.append('## %s { #tag-%s }\n\n' % (tag['name'], slug))
         for title, n_src in sorted(tag['notes'], key=lambda x: x[0].lower()):
             rel = quote_path(posixpath.relpath(n_src, posixpath.dirname(src) or '.'))
-            label = note_icon_svg(notes[n_src].get('icon')) + escape_brackets(title)
+            label = escape_brackets(title)
             out.append('- [%s](%s)\n' % (label, rel))
         out.append('\n')
     return ''.join(out)
@@ -53,7 +52,7 @@ def stage_index(src, stage):
     """Card list of every listed note in one growth stage."""
     items = sorted(
         (
-            (n['title'], s, n['excerpt'], n.get('icon'))
+            (n['title'], s, n['excerpt'])
             for s, n in notes.items()
             if n['stage'] == stage and is_listed(n)
         ),
@@ -64,12 +63,11 @@ def stage_index(src, stage):
     rel_dir = posixpath.dirname(src) or '.'
     count = '%d %s' % (len(items), 'note' if len(items) == 1 else 'notes')
     out = ['\n\n', '<p class="stage-count">%s</p>\n\n' % count, '<div class="stage-cards">\n']
-    for title, s, excerpt, icon in items:
+    for title, s, excerpt in items:
         rel = quote_path(posixpath.relpath(s, rel_dir))
         card = (
-            '<a class="stage-card stage-%s" href="%s">%s'
-            '<span class="stage-card-title">%s</span>'
-            % (stage, rel, note_icon_svg(icon), html.escape(title))
+            '<a class="stage-card stage-%s" href="%s">'
+            '<span class="stage-card-title">%s</span>' % (stage, rel, html.escape(title))
         )
         if excerpt:
             card += '<span class="stage-card-excerpt">%s</span>' % html.escape(excerpt)

@@ -10,7 +10,6 @@ import re
 from urllib.parse import quote, unquote
 
 from garden.garden_state import lookup, media_lookup, notes, referenced_media
-from garden.icons import icon_svg
 from garden.parsing import (
     EMBED,
     FENCE,
@@ -31,22 +30,6 @@ from garden.parsing import (
 )
 
 MAX_EMBED_DEPTH = 2
-
-_A_HREF = re.compile(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>')
-_EXTERNAL_URL = re.compile(r'^(?:[a-z][a-z0-9+.-]*:|//)', re.I)
-INLINE_ICON = re.compile(r'(?<![\w:/.-]):([a-z0-9][a-z0-9-]*):(?![\w:/-])')
-
-
-def note_icon_svg(name):
-    """Inline ``<svg>`` for a note's registered icon name ('' when unset)."""
-    if not name:
-        return ''
-    return icon_svg(name, 'note-icon')
-
-
-def inline_icons(text):
-    """Turn ``:name:`` into the matching sprite glyph, leaving unknowns alone."""
-    return INLINE_ICON.sub(lambda match: icon_svg(match.group(1)) or match.group(0), text)
 
 
 def link_context(body, target, target_src):
@@ -199,39 +182,6 @@ def expand(text, src, stack, depth):
         )
 
     return EMBED.sub(repl, text)
-
-
-def inject_note_icons(html_text, src):
-    """Prepend each target note's icon to ``<a>`` links pointing at notes.
-
-    Runs on the final body HTML. Links to other pages (non-notes), external
-    URLs, fragments and links from a note to itself are left alone.
-    """
-    base = posixpath.dirname(src)
-
-    def repl(m):
-        href = m.group(1)
-        path = href.split('#', 1)[0]
-        if not path or _EXTERNAL_URL.match(path):
-            return m.group(0)
-        if html_text[m.end() : m.end() + 16].lstrip().startswith('<svg'):
-            return m.group(0)  # already carries its icon (stage cards, tag lists)
-        if path.startswith('/'):
-            cand = unquote(path[1:])
-        else:
-            cand = unquote(posixpath.normpath(posixpath.join(base, path)))
-        cand = posixpath.normpath(cand)
-        if cand.endswith('.html'):
-            cand = cand[:-5] + '.md'
-        note = notes.get(cand)
-        if not note or cand == src:
-            return m.group(0)
-        name = note.get('icon')
-        if not name:
-            return m.group(0)
-        return m.group(0) + note_icon_svg(name)
-
-    return _A_HREF.sub(repl, html_text)
 
 
 def links(text, src):

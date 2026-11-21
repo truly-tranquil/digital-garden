@@ -8,7 +8,6 @@ links_to: []
 unlisted: false
 archived: false
 random: true
-icon: profile
 aliases: []
 draft: false
 ---
@@ -25,7 +24,7 @@ currently i am working to finish up the visual styling of this site as well as j
 
 but i think that most importantly i am working on becoming comfortable with the idea that people will see what i really think and not just what i allow them to see.
 
-if you would like to get in contact with me, you are more than welcome to. i will have a link to my link tree [right here](https://linktr.ee/truly.tranquil){ data-icon="profile" } and i am pretty active on my socials, so i respond usually within a day or two. so feel free to contact me that way.
+if you would like to get in contact with me, you are more than welcome to. i will have a link to my link tree [right here](https://linktr.ee/truly.tranquil) and i am pretty active on my socials, so i respond usually within a day or two. so feel free to contact me that way.
 
 otherwise, there's also a forum page that you can find at the bottom of the index and also in the footer of every page on the site that leads to my github discussions page, and you can contact me and other people in the community who see my work and talk with them there.
 

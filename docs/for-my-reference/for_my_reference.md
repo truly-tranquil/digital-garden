@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: false
-icon:
 aliases: []
 draft: false
 ---
@@ -20,8 +19,8 @@ every piece of formatting this garden supports, split by topic. each page shows 
 
 - [[text]] — headings, emphasis, abbreviations, footnotes, rules and escaping
 - [[lists]] — lists, task lists and definition lists
-- [[links]] — links, external link icons, outgoing links and backlinks
-- [[icons]] — every sprite icon and trinket, with its source and license
+- [[links]] — links, outgoing links and backlinks
+- [[icons]] — the kept icon gallery, with its source and license
 - [[media]] — images and embedded notes
 - [[callouts]] — blockquotes, callouts and collapsible blocks
 - [[code]] — code and tables

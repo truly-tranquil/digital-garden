@@ -8,7 +8,6 @@ links_to: [seedlings/index.md, buds/index.md, evergreens/index.md]
 unlisted: false
 archived: false
 random: true
-icon: 
 aliases: []
 draft: false
 ---

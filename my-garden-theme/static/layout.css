@@ -93,6 +93,8 @@
   z-index: 200;
   overflow: hidden;
   min-width: 18rem;
+  max-height: 24rem;
+  overflow-y: auto;
   border: var(--bw) solid var(--ui-border);
   border-radius: var(--r-m);
   background: var(--surface);
@@ -102,11 +104,14 @@
   display: none;
 }
 .search-dd a {
-  display: block;
-  padding: 0.55rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 1rem;
   border-bottom: 1px solid var(--border);
   text-decoration: none;
   color: var(--text);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 .search-dd a:last-child {
   border-bottom: 0;
@@ -116,16 +121,33 @@
   color: var(--on-accent);
 }
 .search-dd strong {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
 }
 .search-dd small {
   overflow: hidden;
   display: block;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.search-dd a:hover small, .search-dd a.sel small {
+  opacity: 1;
+}
+.search-dd .tag-preview {
+  display: inline-flex;
+  gap: 0.35rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
 }
 .search-dd .none {
-  padding: 0.7rem 1rem;
+  padding: 0.85rem 1rem;
+  color: var(--text-muted, var(--text));
+  font-style: italic;
+  font-size: 0.95rem;
 }
 
 /* the content column is always the width left over by the index and the table of contents:

@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: false
-icon: code
 aliases: []
 draft: false
 ---

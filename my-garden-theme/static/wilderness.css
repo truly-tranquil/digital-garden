@@ -508,20 +508,12 @@ hr.path {
   line-height: 1.25;
   transition: transform 0.2s, background 0.2s, border-color 0.2s;
 }
-.well .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--accent-text);
-}
 .well:hover {
   transform: rotate(0deg) scale(1.08);
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
   z-index: 2;
-}
-.well:hover .icon {
-  color: var(--on-accent);
 }
 @media (max-width: 700px) {
   .trailmap-grid {

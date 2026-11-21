@@ -6,7 +6,6 @@ from urllib.parse import quote, unquote
 
 import markdown
 
-from garden.links import inject_note_icons
 from garden.parsing import FENCE, closes_fence, heading_slug
 
 EXTENSIONS = [
@@ -175,5 +174,4 @@ def render_html(text, src):
     _MD.reset()
     html_body = _MD.convert(convert_doodles(convert_callouts(fix_lists(text))))
     html_body = resolve_md_links(html_body, src)
-    html_body = inject_note_icons(html_body, src)
     return html_body, _MD.toc if _MD.toc_tokens else ''

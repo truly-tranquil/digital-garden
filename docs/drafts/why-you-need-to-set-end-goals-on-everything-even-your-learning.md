@@ -8,7 +8,6 @@ links_to: []
 unlisted: false
 archived: false
 random: true
-icon: 
 aliases: ['seedlings/why-you-need-to-set-end-goals-on-everything,-even-your-learning']
 draft: true
 ---

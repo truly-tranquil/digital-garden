@@ -8,7 +8,6 @@ links_to: []
 unlisted: true
 archived: false
 random: false
-icon: code
 aliases: []
 draft: false
 ---
@@ -28,7 +27,6 @@ links_to: [another note, a third note]
 unlisted: false
 archived: false
 random: true
-icon: book
 aliases: [old-note-name]
 draft: false
 ---
@@ -45,7 +43,6 @@ draft: false
 | `unlisted` | `true` hides the note from the indexes, navigation, feed, graph, random pick, recent list and sitemap. it stays searchable and directly viewable. this page uses it |
 | `archived` | `true` moves the note into the archive group in the sidebar, above forum, with the same exclusions as `unlisted` (feed, by-tag, graph, random, recent, sitemap). it stays searchable, viewable and aliasable. notes placed in `docs/archive/` are archived automatically, without the key |
 | `random` | `false` keeps the note out of the random button and the note of the day. default is `true` |
-| `icon` | one of the icon names listed on the [[icons]] page (all drawn from Phosphor). the glyph marks the note wherever it is referenced: inline links in other notes, the outgoing links chips, backlinks, related notes, the stage and by-tag lists, search results, the note of the day and recently tended. an unknown name warns (an error for the validator) and leaves the note iconless |
 | `aliases` | old paths that redirect to this note. useful after renaming a note |
 | `draft` | `true` keeps the note out of the built site entirely. drafts folder does the same for every file in it |
 
@@ -78,13 +75,12 @@ links_to
 unlisted
 archived
 random
-icon
 aliases
 draft
 ```
 
 ## checking a note
 
-`python validate_frontmatter.py` re-parses every doc with a strict loader (duplicate keys are errors) and reports: invalid YAML and duplicate keys as errors, unknown keys and links to not-yet-existing notes as notices, bad stages, dates and `icon` values as errors via the build's own warnings. unknown values in date fields are warned about and treated as missing, never fatal.
+`python validate_frontmatter.py` re-parses every doc with a strict loader (duplicate keys are errors) and reports: invalid YAML and duplicate keys as errors, unknown keys and links to not-yet-existing notes as notices, and bad stages and dates as errors via the build's own warnings. unknown values in date fields are warned about and treated as missing, never fatal.
 
 the annotated skeleton to copy lives at `docs/for-my-reference/note-template.md` (it is deliberately excluded from the build).

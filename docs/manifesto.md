@@ -8,12 +8,10 @@ links_to: []
 unlisted: false
 archived: false
 random: false
-icon: article
 aliases: []
 draft: false
 ---
 
-<!-- trinket:flower top=0.4rem right=0.6rem rotate=-10 -->
 this garden is a culmination of all of my **everyday thoughts**. i have a general rule of if i think about it twice, i write it down because that means it was important enough to me for me to dedicate more than one ounce of brain energy to it.
 
 you may be wondering, or you may not, if i'm enjoying writing and sharing my thoughts so much: why a garden and not a blog. and to that, i say it's down to the core philosophy of digital gardens.

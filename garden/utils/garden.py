@@ -5,7 +5,7 @@ import re
 import yaml
 
 from garden.garden_state import notes
-from garden.links import expand, inline_icons, links
+from garden.links import expand, links
 from garden.notes import STAGE_INDEX, TAG_PAGE, populate_garden
 from garden.output import stage_index, tag_index
 from garden.page import page_context
@@ -64,7 +64,6 @@ def markdown_for(src):
     text = notes[src]["_body"]
     text = outside_code(text, lambda t: expand(t, src, (src,), 0))
     text = outside_code(text, lambda t: links(t, src))
-    text = outside_code(text, inline_icons)
     if src == TAG_PAGE:
         text += tag_index(src)
     if src in STAGE_INDEX:

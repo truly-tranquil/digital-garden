@@ -25,7 +25,6 @@ KNOWN = {
     "unlisted",
     "archived",
     "random",
-    "icon",
     "draft",
 }
 

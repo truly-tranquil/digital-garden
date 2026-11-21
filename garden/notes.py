@@ -20,7 +20,6 @@ from garden.garden_state import (
     warn,
     warnings,
 )
-from garden.icons import ICON_NAMES
 from garden.links import link_context
 from garden.parsing import (
     FRONT,
@@ -155,20 +154,6 @@ def populate_garden(files, config):
             warn('%s has invalid stage: %r' % (f.src_uri, meta['stage']))
             stage = STAGE_BY_FOLDER.get(section)
 
-        icon = meta.get('icon')
-        if icon is not None:
-            if not (isinstance(icon, str) and icon.strip()):
-                warn('%s icon must be a non-empty string' % f.src_uri)
-                icon = None
-            else:
-                icon = icon.strip()
-                if icon not in ICON_NAMES:
-                    warn(
-                        '%s icon %r is not one of: %s'
-                        % (f.src_uri, icon, ', '.join(sorted(ICON_NAMES)))
-                    )
-                    icon = None
-
         notes[f.src_uri] = {
             'title': str(title),
             'title_from_frontmatter': bool(meta.get('title')),
@@ -185,7 +170,6 @@ def populate_garden(files, config):
             'draft': meta.get('draft') is True,
             'archived': meta.get('archived') is True or section == 'archive',
             'random': meta.get('random') is not False,
-            'icon': icon,
             'aliases': [str(alias) for alias in aliases],
             '_body': body,
             '_stem': stem,
@@ -252,10 +236,7 @@ def populate_garden(files, config):
             if target != src and not notes[target]['is_index'] and is_public(notes[target])
         }
         outgoing[src] = sorted(
-            (
-                {'title': notes[t]['title'], 'url': notes[t]['url'], 'icon': notes[t]['icon']}
-                for t in targets
-            ),
+            ({'title': notes[t]['title'], 'url': notes[t]['url']} for t in targets),
             key=lambda x: x['title'].lower(),
         )
         for t in targets:
@@ -264,7 +245,6 @@ def populate_garden(files, config):
                     {
                         'title': n['title'],
                         'url': n['url'],
-                        'icon': n['icon'],
                         'stage': n.get('stage') or '',
                         'src': src,
                         'context': link_context(n['_body'], notes[t], t),

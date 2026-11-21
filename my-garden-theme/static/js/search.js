@@ -1,4 +1,4 @@
-import { GARDEN_BASE, noteIcon } from "./base.js";
+import { GARDEN_BASE } from "./base.js";
 
 /* Search: lazy load on first focus, title/tag/body scoring, top 6, #tag support. */
 
@@ -94,14 +94,15 @@ export function initSearch() {
       a.setAttribute("role", "option");
 
       const strong = document.createElement("strong");
-      const icon = noteIcon(n.icon);
-      if (icon) strong.appendChild(icon);
       strong.appendChild(document.createTextNode(n.title));
 
       const small = document.createElement("small");
-      small.textContent = tagMode
-        ? (n.tags || []).map((t) => "#" + t).join(" ")
-        : snippet(n.text || "", q.trim().toLowerCase());
+      if (tagMode) {
+        small.className = "tag-preview";
+        small.textContent = (n.tags || []).map((t) => "#" + t).join(" ");
+      } else {
+        small.textContent = snippet(n.text || "", q.trim().toLowerCase());
+      }
 
       a.appendChild(strong);
       a.appendChild(small);

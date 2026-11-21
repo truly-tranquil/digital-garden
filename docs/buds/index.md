@@ -8,8 +8,7 @@ links_to: []
 unlisted: false
 archived: false
 random: true
-icon: 
 aliases: []
 draft: false
 ---
-developing ideas, growing strong. <!-- trinket:mushroom -->
+developing ideas, growing strong. 

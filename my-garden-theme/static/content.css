@@ -557,6 +557,7 @@
   width: 1.3rem;
   height: 1.3rem;
   flex: none;
+  background: var(--accent-text);
 }
 
 .icon-cell code {

@@ -35,7 +35,7 @@ Set `GARDEN_BASE_PATH=/digital-garden` when building for GitHub Pages so root-re
 
 ## front matter
 
-`title`, `stage`, `tags`, `planted`, `tended`, `links_to` (or `links to`), `unlisted`, `archived`, `random`, `icon`, `aliases`, `draft`. Dates default to git history: planted from the commit that added the file, tended from the most recent commit (or today when the file has uncommitted changes). `draft: true` keeps a note off the site; anything in `docs/drafts/` is skipped outright. `unlisted: true` keeps it out of the index, graph, feed and random picks. `archived: true` — or simply living in `docs/archive/` — moves it to the archive group in the index. `random: false` keeps the note out of the random pick and note of the day.
+`title`, `stage`, `tags`, `planted`, `tended`, `links_to` (or `links to`), `unlisted`, `archived`, `random`, `aliases`, `draft`. Dates default to git history: planted from the commit that added the file, tended from the most recent commit (or today when the file has uncommitted changes). `draft: true` keeps a note off the site; anything in `docs/drafts/` is skipped outright. `unlisted: true` keeps it out of the index, graph, feed and random picks. `archived: true` — or simply living in `docs/archive/` — moves it to the archive group in the index. `random: false` keeps the note out of the random pick and note of the day.
 
 ## generated pages
 
